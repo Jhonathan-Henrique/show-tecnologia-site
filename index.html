@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ping · Rastreamento veicular</title>
+  <meta name="description" content="Rastreador para carro, moto e caminhão com localização em tempo real, bloqueio pelo app e central de recuperação 24 horas.">
+  <meta name="theme-color" content="#020305">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- Primeira pintura: o preto do espaço e a abertura já no lugar, antes de qualquer JS. ?tema= troca a paleta aqui
+       mesmo (classe no <html>), para a primeira pintura já sair na cor certa. Se o JS não subir em 5 s, a trava cai e a
+       página aparece inteira, sem a nuvem. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var t = new URLSearchParams(location.search).get('tema');
+      if (t && /^[a-z]+$/.test(t)) d.classList.add('tema-' + t);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__pingViva) { d.classList.remove('js'); d.classList.add('sem-nuvem'); } }, 5000);
+    })();
+  </script>
+  <style>
+    html { background: #020305; color: #f3f1ec; }
+    body { margin: 0; }
+    .abertura { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #020305; }
+    .abertura__texto { font: 300 20px/1 system-ui, sans-serif; letter-spacing: 0.34em; color: #f3f1ec; white-space: nowrap; }
+    .js .marco { opacity: 0; }
+    .sem-nuvem .abertura { display: none; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- @secao abertura -->
+
+  <!-- @secao topo -->
+
+  <main id="conteudo">
+    <!-- @secao hero -->
+
+    <!-- @secao sinal -->
+
+    <!-- @secao cobertura -->
+
+    <!-- @secao carro -->
+
+    <!-- @secao frotas -->
+
+    <!-- @secao fecho -->
+  </main>
+
+  <!-- @secao rodape -->
+
+  <canvas class="espaco" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span class="cursor__anel"></span><span class="cursor__ponto"></span></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* Abertura: preto do espaço, "PING 0%" no meio. O número é o download de verdade (motion/abertura.js). */
+.abertura { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--fundo); }
+.abertura__texto {
+  display: flex; gap: 0.9em; font: 300 20px/1 var(--f-texto); letter-spacing: 0.34em; color: var(--texto);
+  white-space: nowrap; margin-right: -0.34em; /* o tracking deixa sobra à direita: compensa para o conjunto ficar no centro */
+}
+.abertura__pct { display: inline-block; min-width: 3.6em; font-variant-numeric: tabular-nums; }
+.abertura__ponto, .abertura__onda {
+  position: absolute; left: 50%; top: 50%; border-radius: 50%; translate: -50% -50%; pointer-events: none; opacity: 0;
+}
+.abertura__ponto { width: 10px; height: 10px; background: var(--destaque); box-shadow: 0 0 18px var(--destaque); }
+.abertura__onda { width: 10px; height: 10px; border: 1.5px solid var(--destaque); }
+.abertura.is-fim { background: transparent; transition: background-color 0.9s linear 0.35s; }
+.abertura.is-saiu { visibility: hidden; }

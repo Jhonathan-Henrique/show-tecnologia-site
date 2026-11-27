@@ -1,0 +1,40 @@
+/* Topo em px fixos (docs/escala.md, "o topo não é cena"): itens terminando a ~58 px do alto. */
+.topo {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 40; display: flex; align-items: center; gap: 28px;
+  height: 78px; padding: 20px var(--margem) 0;
+}
+.topo::before { /* um escuro leve atrás do topo, para o texto da página não brigar com os links */
+  content: ''; position: absolute; inset: 0 0 -24px; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(2 3 5 / 0.82), rgb(2 3 5 / 0));
+}
+.topo__marca { display: inline-flex; align-items: center; gap: 9px; margin-right: auto; color: var(--texto); padding-block: 9px; }
+.topo__simbolo { width: 26px; height: 26px; color: var(--destaque); transition: transform 0.6s var(--entra); }
+.topo__logo {
+  height: 150px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+.topo__nome { font: 600 25px/1 var(--f-titulo); letter-spacing: 0.06em; }
+.topo__links { display: flex; gap: 26px; }
+.topo__link { position: relative; font-size: 14px; color: var(--apoio); transition: color 0.3s; padding: 6px 0; }
+.topo__link::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--entra);
+}
+.topo__link:active { color: var(--destaque); }
+.js .topo { opacity: 0; transform: translateY(-16px); }
+.js .topo.is-visto { opacity: 1; transform: none; transition: opacity 0.9s var(--entra), transform 1s var(--entra); }
+@media (max-width: 760px) {
+  .topo { height: 64px; padding-top: 14px; gap: 12px; }
+  .topo__links { display: none; }
+  .topo__nome { font-size: 23px; }
+  .topo__cta { --altura: 44px; }
+}
+
+/* hover só com mouse: no toque ele grudaria no último elemento tocado */
+@media (hover: hover) and (pointer: fine) {
+  .topo__marca:hover .topo__simbolo { transform: rotate(-90deg); }
+  .topo__link:hover { color: var(--texto); }
+  .topo__link:hover::after { transform: scaleX(1); transform-origin: left; }
+}

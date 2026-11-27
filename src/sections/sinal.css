@@ -1,0 +1,7 @@
+/* A frase do meio, no eixo da página, enquanto a nuvem atravessa a câmera. */
+.sinal { min-height: 95svh; display: grid; place-items: center; padding: 0 var(--margem); text-align: center; }
+.sinal__frase {
+  max-width: 21em; font: 500 calc(44 * var(--su)) / 1.12 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.02em;
+  text-wrap: balance; text-shadow: 0 0 28px rgb(2 3 5 / 0.85);
+}
+@media (max-width: 760px) { .sinal__frase { font-size: 30px; } }

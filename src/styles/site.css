@@ -1,0 +1,16 @@
+/* Folha única do site, ligada no <head> do index.html (segura a primeira pintura até chegar). Nunca importada pelo
+   JS: no dev do Vite ela só entraria depois dos módulos e a página apareceria crua por um instante. */
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow/300.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/600.css';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/abertura.css';
+@import '../sections/topo.css';
+@import '../sections/cena.css';
+@import '../sections/hero.css';
+@import '../sections/sinal.css';
+@import '../sections/fecho.css';
+@import '../sections/rodape.css';

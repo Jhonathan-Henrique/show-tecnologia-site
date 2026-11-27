@@ -1,0 +1,21 @@
+/* Seções sobre a nuvem: o bloco de texto fica do lado oposto ao objeto. Rolagem comum, sem prender a tela. */
+.cena { position: relative; min-height: 150svh; display: flex; align-items: center; padding: 0 var(--margem); }
+.cena__texto { width: min(500px, 40vw); }
+.cena[data-lado='direita'] .cena__texto { margin-left: auto; }
+.cena__titulo { font: 600 calc(72 * var(--su)) / 0.92 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.006em; }
+.cena__titulo .contorno { -webkit-text-stroke-width: 1.2px; }
+.js .cena__titulo.marco { opacity: 1; transform: none; }
+.cena__corpo { margin-top: 28px; font: 400 18px/1.55 var(--f-texto); color: var(--apoio); text-shadow: 0 0 18px rgb(2 3 5 / 0.9); }
+.cena__itens { margin-top: 28px; display: grid; gap: 10px; font: 400 15px/1.35 var(--f-texto); }
+.cena__itens li { display: flex; align-items: center; gap: 12px; }
+.cena__itens li::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--destaque); box-shadow: 0 0 10px var(--destaque); flex: none;
+}
+.js .cena__corpo.marco.is-visto { transition-delay: 0.15s; }
+.js .cena__itens.marco.is-visto { transition-delay: 0.28s; }
+@media (max-width: 760px) {
+  .cena { min-height: 170svh; align-items: flex-end; padding-bottom: 40svh; }
+  .cena__texto, .cena[data-lado] .cena__texto { width: 100%; margin: 0; }
+  .cena__titulo { font-size: calc(42 * var(--su)); }
+  .cena__corpo { font-size: 16px; margin-top: 18px; }
+}

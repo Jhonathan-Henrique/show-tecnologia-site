@@ -1,0 +1,39 @@
+/* Fecho: três faixas de tipos de veículo correndo por cima do pino e a chamada grande, fina, logo embaixo. */
+.fecho { position: relative; padding: 30svh 0 42svh; }
+.fecho__faixas { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(10 * var(--u)); }
+.faixa { overflow: clip; min-width: 0; }
+.faixa__trilho { display: flex; width: max-content; align-items: center; will-change: transform; }
+.faixa span {
+  font: 600 calc(104 * var(--u)) / 1.02 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.006em; padding: 0 calc(34 * var(--u));
+  transition: color 0.4s, -webkit-text-stroke-color 0.4s;
+}
+.faixa span.contorno { -webkit-text-stroke-width: 1.4px; }
+.faixa i { width: 10px; height: 10px; border-radius: 50%; background: var(--destaque); flex: none; box-shadow: 0 0 14px var(--destaque); }
+.fecho__chamada { margin-top: 22svh; padding: 0 var(--margem); text-align: center; display: grid; justify-items: center; gap: 18px; }
+.fecho__rotulo { font: 600 13px/1 var(--f-texto); letter-spacing: 0.22em; text-transform: uppercase; color: var(--apoio); }
+.fecho__link {
+  position: relative; font: 300 min(80px, calc(80 * var(--u))) / 1.05 var(--f-texto); letter-spacing: -0.01em;
+  padding-bottom: 8px; transition: color 0.35s; text-shadow: 0 0 30px rgb(2 3 5 / 0.8);
+}
+.fecho__link::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--destaque);
+  transform: scaleX(0.18); transition: transform 0.6s var(--entra);
+}
+.fecho__link:active { opacity: 0.7; }
+.fecho__contatos { display: flex; gap: 14px; font-size: 16px; color: var(--apoio); }
+.fecho__contatos a { transition: color 0.3s; padding-block: 10px; margin-block: -10px; }
+@media (max-width: 760px) {
+  .faixa span { font-size: calc(64 * var(--u)); }
+  .fecho__link { font-size: 40px; }
+  .fecho__contatos { flex-direction: column; gap: 6px; }
+  .fecho__contatos span { display: none; }
+}
+
+/* hover só com mouse: no toque ele grudaria no último elemento tocado */
+@media (hover: hover) and (pointer: fine) {
+  .faixa:hover span:not(.contorno) { color: var(--destaque); }
+  .faixa:hover span.contorno { -webkit-text-stroke-color: var(--destaque); }
+  .fecho__link:hover { color: var(--destaque); }
+  .fecho__link:hover::after { transform: scaleX(1); }
+  .fecho__contatos a:hover { color: var(--texto); }
+}
